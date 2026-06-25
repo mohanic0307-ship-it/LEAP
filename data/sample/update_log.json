@@ -1,0 +1,9 @@
+[
+  {
+    "version": "calibration_v1",
+    "date": "2026-06-25",
+    "event": "Initial sample calibration package generated.",
+    "verified_cases_added": 0,
+    "policy": "Only expert-confirmed or final-adjudicated labels enter the verified case pool."
+  }
+]

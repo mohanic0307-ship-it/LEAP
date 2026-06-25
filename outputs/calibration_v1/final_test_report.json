@@ -1,0 +1,42 @@
+{
+  "version": "calibration_v1",
+  "labels": [
+    "support",
+    "partial_support",
+    "not_support"
+  ],
+  "views": [
+    "base",
+    "legal",
+    "engineering"
+  ],
+  "weights": {
+    "base": 0.45,
+    "legal": 0.33,
+    "engineering": 0.22
+  },
+  "threshold": 0.437317690342791,
+  "calibration": {
+    "threshold": 0.437317690342791,
+    "accepted_n": 114,
+    "correct_n": 114,
+    "coverage": 0.95,
+    "selective_accuracy": 1.0,
+    "wilson_lcb_95": 0.9674003068525885,
+    "calibration_overall_accuracy": 0.9666666666666667,
+    "feasible": true,
+    "selection_warning": ""
+  },
+  "test": {
+    "n": 150,
+    "accuracy": 0.9933333333333333,
+    "macro_f1": 0.9900484250744146,
+    "weighted_f1": 0.9932702474565728,
+    "coverage": 0.9266666666666666,
+    "review_rate": 0.07333333333333336,
+    "accepted_n": 139,
+    "accepted_correct_n": 138,
+    "selective_accuracy": 0.9928057553956835,
+    "selective_accuracy_wilson_lcb_95": 0.9603754095443335
+  }
+}

@@ -1,0 +1,44 @@
+[
+  {
+    "case_id": "EV-001",
+    "span_id": "entitlement-01",
+    "role": "entitlement",
+    "source_type": "pre_decision_fact",
+    "text": "Owner-issued design changes and delayed drawing delivery are recorded as the claimed delay events."
+  },
+  {
+    "case_id": "EV-002",
+    "span_id": "notice-01",
+    "role": "notice",
+    "source_type": "correspondence",
+    "text": "The contractor submitted written notice and extension-of-time application after receiving the variation instruction."
+  },
+  {
+    "case_id": "EV-003",
+    "span_id": "documentation-01",
+    "role": "documentation",
+    "source_type": "site_record",
+    "text": "Meeting minutes, supervision records, and schedule updates are available to support the delay narrative."
+  },
+  {
+    "case_id": "EV-004",
+    "span_id": "causality-01",
+    "role": "causality",
+    "source_type": "pre_decision_fact",
+    "text": "The delay event is linked to the postponed completion milestone through the construction progress records."
+  },
+  {
+    "case_id": "EV-005",
+    "span_id": "schedule-01",
+    "role": "schedule_impact",
+    "source_type": "schedule_record",
+    "text": "Critical-path activities were affected, but the available progress plan does not fully quantify all delay days."
+  },
+  {
+    "case_id": "EV-006",
+    "span_id": "responsibility-01",
+    "role": "responsibility",
+    "source_type": "pre_decision_fact",
+    "text": "The record indicates mixed responsibility, including owner coordination problems and contractor site organization issues."
+  }
+]

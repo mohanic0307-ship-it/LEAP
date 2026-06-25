@@ -1,0 +1,20 @@
+{
+  "version": "calibration_v1",
+  "method": "simplex_constrained_cross_validated_stacking",
+  "source_split": "development/weight_tuning",
+  "views": [
+    "base",
+    "legal",
+    "engineering"
+  ],
+  "labels": [
+    "support",
+    "partial_support",
+    "not_support"
+  ],
+  "weights": {
+    "base": 0.45,
+    "legal": 0.33,
+    "engineering": 0.22
+  }
+}

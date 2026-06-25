@@ -1,0 +1,14 @@
+{
+  "version": "calibration_v1",
+  "method": "development_calibrated_confidence_triage",
+  "source_split": "calibration",
+  "threshold": 0.437317690342791,
+  "accepted_n": 114,
+  "correct_n": 114,
+  "coverage": 0.95,
+  "selective_accuracy": 1.0,
+  "wilson_lcb_95": 0.9674003068525885,
+  "calibration_overall_accuracy": 0.9666666666666667,
+  "feasible": true,
+  "selection_warning": ""
+}
