@@ -11,32 +11,195 @@
     "engineering"
   ],
   "weights": {
-    "base": 0.45,
-    "legal": 0.33,
-    "engineering": 0.22
+    "base": 0.9999999999999999,
+    "legal": 1.5959455978986628e-16,
+    "engineering": 0.0
   },
-  "threshold": 0.437317690342791,
+  "threshold": 0.5010949154138262,
+  "method_controls": {
+    "test_set_exclusion_assertion": {
+      "weights_estimation": "test set not used; source split is weight_tuning only",
+      "threshold_selection": "test set not used; source split is calibration only",
+      "score_normalization_parameter_selection": "row-wise deterministic normalization only; no fitted parameters from test set"
+    },
+    "normalization_actions": {
+      "method": "row_wise_softmax_if_invalid",
+      "views": {
+        "base": {
+          "softmax_applied": false,
+          "has_negative": false,
+          "max_abs_row_sum_error_before": 3.3306690738754696e-16
+        },
+        "legal": {
+          "softmax_applied": false,
+          "has_negative": false,
+          "max_abs_row_sum_error_before": 3.3306690738754696e-16
+        },
+        "engineering": {
+          "softmax_applied": false,
+          "has_negative": false,
+          "max_abs_row_sum_error_before": 3.3306690738754696e-16
+        }
+      }
+    },
+    "weight_diagnostics": {
+      "optimizer": "scipy.optimize.minimize(method='SLSQP')",
+      "objective": "class_balanced_negative_log_likelihood",
+      "epsilon": 1e-12,
+      "initialization_runs": [
+        {
+          "start": [
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333
+          ],
+          "weights": [
+            0.9999999999999996,
+            3.400058012914542e-16,
+            8.326672684688674e-17
+          ],
+          "objective": 0.41598112400322534
+        },
+        {
+          "start": [
+            0.8,
+            0.1,
+            0.1
+          ],
+          "weights": [
+            0.9999999999999998,
+            1.8735013540549512e-16,
+            0.0
+          ],
+          "objective": 0.41598112400322523
+        },
+        {
+          "start": [
+            0.1,
+            0.8,
+            0.1
+          ],
+          "weights": [
+            0.9999999999999999,
+            1.5959455978986628e-16,
+            0.0
+          ],
+          "objective": 0.4159811240032252
+        },
+        {
+          "start": [
+            0.1,
+            0.1,
+            0.8
+          ],
+          "weights": [
+            0.9999999999999998,
+            5.551115123125783e-17,
+            2.220446049250313e-16
+          ],
+          "objective": 0.4159811240032252
+        },
+        {
+          "start": [
+            0.6,
+            0.25,
+            0.15
+          ],
+          "weights": [
+            0.9999999999999996,
+            3.0531133177191805e-16,
+            6.938893903907228e-17
+          ],
+          "objective": 0.41598112400322534
+        },
+        {
+          "start": [
+            0.25,
+            0.6,
+            0.15
+          ],
+          "weights": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "objective": 0.4159811240032252
+        },
+        {
+          "start": [
+            0.25,
+            0.15,
+            0.6
+          ],
+          "weights": [
+            1.0,
+            0.0,
+            7.632783294297951e-17
+          ],
+          "objective": 0.4159811240032252
+        }
+      ],
+      "max_abs_weight_difference_across_initializations": 3.3306690738754696e-16,
+      "stable_across_initializations": true,
+      "class_weights": {
+        "support": 0.9620065615409038,
+        "partial_support": 1.5712773838501428,
+        "not_support": 0.46671605460895327
+      },
+      "objective_value": 0.4159811240032252,
+      "cv_n_splits": 5,
+      "cv_random_state": 42
+    },
+    "evidence_leakage_check": {
+      "checked": true,
+      "leakage_count": 0
+    }
+  },
   "calibration": {
-    "threshold": 0.437317690342791,
-    "accepted_n": 114,
-    "correct_n": 114,
-    "coverage": 0.95,
-    "selective_accuracy": 1.0,
-    "wilson_lcb_95": 0.9674003068525885,
-    "calibration_overall_accuracy": 0.9666666666666667,
+    "threshold": 0.5010949154138262,
+    "accepted_n": 89,
+    "correct_n": 86,
+    "coverage": 0.7416666666666667,
+    "selective_accuracy": 0.9662921348314607,
+    "wilson_lcb_95": 0.9055263755943858,
+    "lcb_minus_calibration_accuracy": 0.013859708927719039,
+    "calibration_overall_accuracy": 0.8916666666666667,
     "feasible": true,
-    "selection_warning": ""
+    "selection_warning": "",
+    "operating_threshold_is_feasible": true
   },
   "test": {
     "n": 150,
-    "accuracy": 0.9933333333333333,
-    "macro_f1": 0.9900484250744146,
-    "weighted_f1": 0.9932702474565728,
-    "coverage": 0.9266666666666666,
-    "review_rate": 0.07333333333333336,
-    "accepted_n": 139,
-    "accepted_correct_n": 138,
-    "selective_accuracy": 0.9928057553956835,
-    "selective_accuracy_wilson_lcb_95": 0.9603754095443335
-  }
+    "accuracy": 0.92,
+    "macro_f1": 0.8933333333333334,
+    "weighted_f1": 0.9208592592592593,
+    "per_class": {
+      "support": {
+        "precision": 0.8918918918918919,
+        "recall": 0.868421052631579,
+        "f1": 0.88,
+        "support": 38
+      },
+      "partial_support": {
+        "precision": 0.7916666666666666,
+        "recall": 0.9047619047619048,
+        "f1": 0.8444444444444444,
+        "support": 21
+      },
+      "not_support": {
+        "precision": 0.9662921348314607,
+        "recall": 0.945054945054945,
+        "f1": 0.9555555555555556,
+        "support": 91
+      }
+    },
+    "coverage": 0.8,
+    "selective_accuracy": 0.975,
+    "review_rate": 0.2,
+    "accepted_n": 120,
+    "reviewed_n": 30,
+    "accepted_correct_n": 117,
+    "selective_accuracy_wilson_lcb_95": 0.9290699666721339
+  },
+  "paper_result_summary": "Using prediction-level outputs without retraining LoRA, LEAP estimated global simplex-constrained fusion weights of base=1.0000, legal=0.0000, and engineering=0.0000. The development-calibrated confidence-triage threshold was tau=0.5011. On the calibration subset, overall accuracy was 0.8917, selected coverage was 0.7417, selective accuracy was 0.9663, and the 95% Wilson lower confidence bound was 0.9055. On the held-out test set, accuracy was 0.9200, macro-F1 was 0.8933, weighted-F1 was 0.9209, triage coverage was 0.8000, selective accuracy was 0.9750, and the expert-review rate was 0.2000."
 }

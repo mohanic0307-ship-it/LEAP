@@ -2,13 +2,43 @@
   "version": "calibration_v1",
   "method": "development_calibrated_confidence_triage",
   "source_split": "calibration",
-  "threshold": 0.437317690342791,
-  "accepted_n": 114,
-  "correct_n": 114,
-  "coverage": 0.95,
-  "selective_accuracy": 1.0,
-  "wilson_lcb_95": 0.9674003068525885,
-  "calibration_overall_accuracy": 0.9666666666666667,
+  "w_base": 0.9999999999999999,
+  "w_legal": 1.5959455978986628e-16,
+  "w_engineering": 0.0,
+  "weight_95ci": {
+    "base": {
+      "median": 0.9999999999999998,
+      "ci95_low": 0.753281612886275,
+      "ci95_high": 1.0
+    },
+    "legal": {
+      "median": 3.25192889109871e-17,
+      "ci95_low": 0.0,
+      "ci95_high": 6.407848291692038e-16
+    },
+    "engineering": {
+      "median": 1.1102230246251565e-16,
+      "ci95_low": 0.0,
+      "ci95_high": 0.24671838711372426
+    }
+  },
+  "tau": 0.5010949154138262,
+  "threshold": 0.5010949154138262,
+  "calibration_accuracy": 0.8916666666666667,
+  "calibration_coverage": 0.7416666666666667,
+  "calibration_selective_accuracy": 0.9662921348314607,
+  "calibration_LCB95": 0.9055263755943858,
+  "test_coverage": 0.8,
+  "test_selective_accuracy": 0.975,
+  "test_review_rate": 0.2,
+  "accepted_n": 89,
+  "correct_n": 86,
+  "coverage": 0.7416666666666667,
+  "selective_accuracy": 0.9662921348314607,
+  "wilson_lcb_95": 0.9055263755943858,
+  "lcb_minus_calibration_accuracy": 0.013859708927719039,
+  "calibration_overall_accuracy": 0.8916666666666667,
   "feasible": true,
-  "selection_warning": ""
+  "selection_warning": "",
+  "operating_threshold_is_feasible": true
 }

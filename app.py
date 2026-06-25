@@ -35,9 +35,11 @@ def current_state() -> dict:
     threshold_payload = load_json(OUTPUT_DIR / "selected_threshold.json", {})
     report = load_json(OUTPUT_DIR / "final_test_report.json", {})
     update_log = load_json(DATA_DIR / "update_log.json", [])
+    raw_threshold = threshold_payload.get("threshold", threshold_payload.get("tau", 0.65))
+    threshold = 0.65 if raw_threshold is None else float(raw_threshold)
     return {
         "weights": weights_payload.get("weights", {"base": 0.33, "legal": 0.34, "engineering": 0.33}),
-        "threshold": float(threshold_payload.get("threshold", 0.65)),
+        "threshold": threshold,
         "weights_payload": weights_payload,
         "threshold_payload": threshold_payload,
         "report": report,

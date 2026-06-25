@@ -117,12 +117,15 @@ The app binds to `0.0.0.0:7860`. If a cloud provider does not expose that port d
 `scripts/run_calibration.py` writes:
 
 - `best_weights.json`
+- `weight_bootstrap.csv`
+- `split_manifest.csv`
 - `selected_threshold.json`
 - `threshold_candidates.csv`
 - `test_predictions_with_confidence.csv`
 - `final_test_report.json`
 - `fusion_weights.png`
 - `coverage_selective_accuracy_lcb.png`
+- `confidence_correct_incorrect_distribution.png`
 - `confidence_distribution.png`
 
 ## Screenshot Paths

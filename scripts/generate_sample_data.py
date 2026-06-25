@@ -55,6 +55,7 @@ def generate_predictions() -> pd.DataFrame:
             row = {
                 "case_id": f"{split[:3].upper()}-{case_counter:04d}",
                 "split": split,
+                "true_label": label,
                 "y_true": label,
                 "case_facts": case_text(case_counter, label),
             }

@@ -1,6 +1,8 @@
 {
   "version": "calibration_v1",
   "method": "simplex_constrained_cross_validated_stacking",
+  "optimizer": "SLSQP",
+  "objective": "class_balanced_negative_log_likelihood",
   "source_split": "development/weight_tuning",
   "views": [
     "base",
@@ -13,8 +15,133 @@
     "not_support"
   ],
   "weights": {
-    "base": 0.45,
-    "legal": 0.33,
-    "engineering": 0.22
+    "base": 0.9999999999999999,
+    "legal": 1.5959455978986628e-16,
+    "engineering": 0.0
+  },
+  "weight_95ci": {
+    "base": {
+      "median": 0.9999999999999998,
+      "ci95_low": 0.753281612886275,
+      "ci95_high": 1.0
+    },
+    "legal": {
+      "median": 3.25192889109871e-17,
+      "ci95_low": 0.0,
+      "ci95_high": 6.407848291692038e-16
+    },
+    "engineering": {
+      "median": 1.1102230246251565e-16,
+      "ci95_low": 0.0,
+      "ci95_high": 0.24671838711372426
+    }
+  },
+  "diagnostics": {
+    "optimizer": "scipy.optimize.minimize(method='SLSQP')",
+    "objective": "class_balanced_negative_log_likelihood",
+    "epsilon": 1e-12,
+    "initialization_runs": [
+      {
+        "start": [
+          0.3333333333333333,
+          0.3333333333333333,
+          0.3333333333333333
+        ],
+        "weights": [
+          0.9999999999999996,
+          3.400058012914542e-16,
+          8.326672684688674e-17
+        ],
+        "objective": 0.41598112400322534
+      },
+      {
+        "start": [
+          0.8,
+          0.1,
+          0.1
+        ],
+        "weights": [
+          0.9999999999999998,
+          1.8735013540549512e-16,
+          0.0
+        ],
+        "objective": 0.41598112400322523
+      },
+      {
+        "start": [
+          0.1,
+          0.8,
+          0.1
+        ],
+        "weights": [
+          0.9999999999999999,
+          1.5959455978986628e-16,
+          0.0
+        ],
+        "objective": 0.4159811240032252
+      },
+      {
+        "start": [
+          0.1,
+          0.1,
+          0.8
+        ],
+        "weights": [
+          0.9999999999999998,
+          5.551115123125783e-17,
+          2.220446049250313e-16
+        ],
+        "objective": 0.4159811240032252
+      },
+      {
+        "start": [
+          0.6,
+          0.25,
+          0.15
+        ],
+        "weights": [
+          0.9999999999999996,
+          3.0531133177191805e-16,
+          6.938893903907228e-17
+        ],
+        "objective": 0.41598112400322534
+      },
+      {
+        "start": [
+          0.25,
+          0.6,
+          0.15
+        ],
+        "weights": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "objective": 0.4159811240032252
+      },
+      {
+        "start": [
+          0.25,
+          0.15,
+          0.6
+        ],
+        "weights": [
+          1.0,
+          0.0,
+          7.632783294297951e-17
+        ],
+        "objective": 0.4159811240032252
+      }
+    ],
+    "max_abs_weight_difference_across_initializations": 3.3306690738754696e-16,
+    "stable_across_initializations": true,
+    "class_weights": {
+      "support": 0.9620065615409038,
+      "partial_support": 1.5712773838501428,
+      "not_support": 0.46671605460895327
+    },
+    "objective_value": 0.4159811240032252,
+    "cv_n_splits": 5,
+    "cv_random_state": 42
   }
 }

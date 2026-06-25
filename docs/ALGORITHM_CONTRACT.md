@@ -18,7 +18,7 @@ Required columns:
 
 - `case_id`
 - `split`
-- `y_true`
+- `true_label`
 - `case_facts`
 - `base_support`
 - `base_partial_support`
@@ -55,10 +55,19 @@ w_engineering >= 0
 w_base + w_legal + w_engineering = 1
 ```
 
-The implementation searches the simplex grid and selects the weight vector with the best cross-validated performance on `weight_tuning`. The selected weights are written to:
+The implementation uses `scipy.optimize.minimize(method="SLSQP")` with a class-balanced negative log-likelihood objective. Five-fold stratified cross-validation is used on `weight_tuning` for fold-level diagnostics, and final global weights are re-estimated on the complete `weight_tuning` subset. Multiple initializations are checked for stability. Bootstrap confidence intervals are estimated from 1,000 stratified bootstrap resamples.
+
+The selected weights are written to:
 
 ```text
 outputs/calibration_v1/best_weights.json
+```
+
+Bootstrap and fold diagnostics are written to:
+
+```text
+outputs/calibration_v1/weight_bootstrap.csv
+outputs/calibration_v1/weight_cv_folds.csv
 ```
 
 ## Development-Calibrated Confidence Triage
@@ -95,6 +104,12 @@ The full candidate table is written to:
 outputs/calibration_v1/threshold_candidates.csv
 ```
 
+The split manifest is written to:
+
+```text
+outputs/calibration_v1/split_manifest.csv
+```
+
 ## Final Test Evaluation
 
 The test split is evaluated only after global weights and the threshold are fixed. The final output files are:
@@ -109,6 +124,6 @@ Generated figures:
 ```text
 outputs/calibration_v1/fusion_weights.png
 outputs/calibration_v1/coverage_selective_accuracy_lcb.png
+outputs/calibration_v1/confidence_correct_incorrect_distribution.png
 outputs/calibration_v1/confidence_distribution.png
 ```
-
